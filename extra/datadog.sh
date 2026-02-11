@@ -75,7 +75,7 @@ done
 DYNOHOST="$(hostname )"
 export DYNOTYPE=${DYNO%%.*}
 BUILDPACKVERSION="2.38"
-DYNO_TAGS="dyno:$DYNO dynotype:$DYNOTYPE buildpackversion:$BUILDPACKVERSION"
+DYNO_TAGS="dyno:$DYNO,dynotype:$DYNOTYPE,buildpackversion:$BUILDPACKVERSION"
 
 # We want always to have the Dyno ID as a host alias to improve correlation
 export DD_HOST_ALIASES="$DYNOHOST"
@@ -84,7 +84,7 @@ export DD_HOST_ALIASES="$DYNOHOST"
 echo -e "install_method:\n  tool: heroku\n  tool_version: heroku\n  installer_version: heroku-$BUILDPACKVERSION" > "$DD_INSTALL_INFO"
 
 if [ -n "$HEROKU_APP_NAME" ]; then
-  DYNO_TAGS="$DYNO_TAGS appname:$HEROKU_APP_NAME"
+  DYNO_TAGS="$DYNO_TAGS,appname:$HEROKU_APP_NAME"
 fi
 
 # Uncomment APM configs and add the log file location.
@@ -296,8 +296,8 @@ fi
 
 # Convert comma delimited tags from env vars to yaml
 if [ -n "$DD_TAGS" ]; then
-  DD_TAGS_NORMALIZED="$(sed "s/,[ ]\?/\ /g"  <<< "$DD_TAGS")"
-  DD_TAGS="$DYNO_TAGS $DD_TAGS_NORMALIZED"
+  DD_TAGS_NORMALIZED="$(sed "s/[ ]/\,/g"  <<< "$DD_TAGS")"
+  DD_TAGS="$DYNO_TAGS,$DD_TAGS_NORMALIZED"
 else
   DD_TAGS="$DYNO_TAGS"
 fi
