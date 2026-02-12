@@ -75,7 +75,7 @@ done
 DYNOHOST="$(hostname )"
 export DYNOTYPE=${DYNO%%.*}
 BUILDPACKVERSION="2.38"
-DYNO_TAGS="dyno:$DYNO dynotype:$DYNOTYPE buildpackversion:$BUILDPACKVERSION"
+DYNO_TAGS="dynotype:$DYNOTYPE buildpackversion:$BUILDPACKVERSION"
 
 # We want always to have the Dyno ID as a host alias to improve correlation
 export DD_HOST_ALIASES="$DYNOHOST"
